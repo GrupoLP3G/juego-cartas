@@ -8,18 +8,18 @@ public class Jefe
     private int    vida;
     private int vidaMaxima;
     private AccionJefe intencion;
-    private EstrategiaJefe estrategiaNormal;
+    private EstrategiaJefe estrategia;
     private EstrategiaJefe estrategiaRabia;
     private int porcentajeRabia;
     private int armadura;
     private boolean enGuardia;
-    public Jefe(String nombre,int vidaMaxima,EstrategiaJefe estrategiaNormal
+    public Jefe(String nombre,int vidaMaxima,EstrategiaJefe estrategia
         ,EstrategiaJefe estrategiaRabia,int porcentajeRabia)
     {
         this.nombre=nombre;
         this.vidaMaxima=vidaMaxima;
         this.vida=vidaMaxima;
-        this.estrategiaNormal=estrategiaNormal;
+        this.estrategia=estrategia;
         this.estrategiaRabia=estrategiaRabia;
         this.porcentajeRabia=porcentajeRabia;
     }
@@ -29,7 +29,7 @@ public class Jefe
         this.vidaMaxima=otro.vidaMaxima;
         this.vida=otro.vida;
         this.intencion=otro.intencion;
-        this.estrategiaNormal=otro.estrategiaNormal;
+        this.estrategia=otro.estrategia;
         this.estrategiaRabia=otro.estrategiaRabia;
         this.porcentajeRabia=otro.porcentajeRabia;
         this.armadura=otro.armadura;
@@ -40,6 +40,8 @@ public class Jefe
     public int getVidaMaxima(){return this.vidaMaxima;}
     public AccionJefe getIntencion(){return this.intencion;}
     public int getArmadura(){return this.armadura;}
+    public void setEstrategia(EstrategiaJefe estrategia){this.estrategia=estrategia;}
+    public EstrategiaJefe getEstrategiaRabia(){return this.estrategiaRabia;}
     public boolean isEnGuardia(){return this.enGuardia;}
     public void agregarArmadura(int cantidad){this.armadura+=cantidad;}
     public void ponerseEnGuardia(){this.enGuardia=true;}
@@ -61,12 +63,7 @@ public class Jefe
         }
     }
     public void decidirIntencion(Jugador jugador)
-    {this.intencion=getEstrategiaActual().elegirAccion(this, jugador);} 
+    {this.intencion=this.estrategia.elegirAccion(this, jugador);} 
     public boolean estaEnRabia(){return this.vida*100<=this.vidaMaxima*this.porcentajeRabia;}
-    private EstrategiaJefe getEstrategiaActual()
-    {
-        if(estaEnRabia())return this.estrategiaRabia;
-        return this.estrategiaNormal;
-    }
 }
         

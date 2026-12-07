@@ -16,7 +16,7 @@ import juego.modelo.cartas.Pocion;
 import juego.modelo.cartas.Robo;
 import juego.modelo.jefes.CatalogoJefes;
 import juego.modelo.jefes.Jefe;
-import juego.vista.VentanaSimple;
+import juego.vista.VentanaPrincipal;
 public class Main {
     public static void main(String[] args) 
     {
@@ -29,8 +29,7 @@ public class Main {
              new Contraataque(), new Muro(),new Antidoto(),new Robo()));
             Partida partida=new Partida(jugador, jefe, mazo);
             ControladorJuego controlador=new ControladorJuego(partida);
-            VentanaSimple ventana=new VentanaSimple(controlador);
-            partida.agregarObservador(ventana);
+            VentanaPrincipal ventana=new VentanaPrincipal(partida,controlador);
             ventana.setVisible(true);
             controlador.iniciar();
         });

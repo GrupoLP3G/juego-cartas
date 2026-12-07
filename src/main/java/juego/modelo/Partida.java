@@ -6,6 +6,7 @@ import juego.excepciones.EnergiaInsuficienteException;
 import juego.excepciones.JuegoException;
 import juego.excepciones.PartidaTerminadaException;
 import juego.modelo.cartas.Carta;
+import juego.modelo.jefes.EstrategiaJefe;
 import juego.modelo.jefes.Jefe;
 public class Partida 
 {
@@ -81,7 +82,11 @@ public class Partida
         this.jefe.recibirDanio(danioFinal);
         boolean estaEnRabia=this.jefe.estaEnRabia();
         registrar("Hiciste "+danioFinal+" de daño a "+this.jefe.getNombre());
-        if(!estabaEnRabia&& estaEnRabia)registrar(this.jefe.getNombre()+" se enojo");
+        if(!estabaEnRabia&& estaEnRabia)
+        {
+            registrar(this.jefe.getNombre()+" se enojo");
+            this.jefe.setEstrategia(this.jefe.getEstrategiaRabia());
+        }
         if(this.jefe.isEnGuardia())
         {
             int danioDevuelto=danioFinal/2;
