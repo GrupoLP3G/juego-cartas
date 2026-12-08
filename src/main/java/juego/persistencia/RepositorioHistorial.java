@@ -1,6 +1,8 @@
 package juego.persistencia;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -102,5 +104,30 @@ public class RepositorioHistorial
         }
 
         return registros;
+    }
+
+    public void exportarCsv(List<RegistroPartida> registros, File archivo) throws PersistenciaException
+    {
+        try (PrintWriter escritor = new PrintWriter(archivo, "UTF-8"))
+        {
+            // Primera línea: los títulos
+            escritor.println("Fecha;Jugador;Jefe;Resultado;Turnos;Vida restante");
+
+            // Una línea por partida, separada por ;
+            for (RegistroPartida registro : registros)
+            {
+                String resultado = registro.isVictoria() ? "Victoria" : "Derrota";
+                escritor.println(registro.getFecha() + ";"
+                        + registro.getNombreJugador() + ";"
+                        + registro.getNombreJefe() + ";"
+                        + resultado + ";"
+                        + registro.getTurnos() + ";"
+                        + registro.getVidaRestante());
+            }
+        }
+        catch (IOException e)
+        {
+            throw new PersistenciaException("No se pudo exportar el historial");
+        }
     }
 }
