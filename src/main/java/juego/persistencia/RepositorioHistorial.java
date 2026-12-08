@@ -3,6 +3,7 @@ package juego.persistencia;
 import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
 import juego.excepciones.PersistenciaException;
@@ -41,6 +42,30 @@ public class RepositorioHistorial
         catch (SQLException e)
         {
             throw new PersistenciaException("No se pudo preparar el historial de partidas");
+        }
+    }
+
+    public void guardar(RegistroPartida registro) throws PersistenciaException
+    {
+        // Los ? se rellenan después con los datos de la partida
+        String sql = "INSERT INTO partidas "
+                + "(fecha, nombre_jugador, nombre_jefe, victoria, turnos, vida_restante) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
+
+        try (Connection conexion = DriverManager.getConnection("jdbc:sqlite:" + ruta);
+             PreparedStatement sentencia = conexion.prepareStatement(sql))
+        {
+            sentencia.setString(1, registro.getFecha());
+            sentencia.setString(2, registro.getNombreJugador());
+            sentencia.setString(3, registro.getNombreJefe());
+            sentencia.setInt(4, registro.isVictoria() ? 1 : 0);
+            sentencia.setInt(5, registro.getTurnos());
+            sentencia.setInt(6, registro.getVidaRestante());
+            sentencia.executeUpdate();
+        }
+        catch (SQLException e)
+        {
+            throw new PersistenciaException("No se pudo guardar la partida");
         }
     }
 }
