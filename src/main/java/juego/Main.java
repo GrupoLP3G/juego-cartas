@@ -16,13 +16,19 @@ import juego.modelo.cartas.Pocion;
 import juego.modelo.cartas.Robo;
 import juego.modelo.jefes.CatalogoJefes;
 import juego.modelo.jefes.Jefe;
+import juego.vista.DialogoNuevaPartida;
 import juego.vista.VentanaPrincipal;
 public class Main {
     public static void main(String[] args) 
     {
         SwingUtilities.invokeLater(()->
         {
-            Jugador jugador=new Jugador("Fer");
+            String nombre = DialogoNuevaPartida.pedirNombre();
+            if (nombre == null) {
+                return;
+            }
+
+            Jugador jugador = new Jugador(nombre);
             Jefe jefe=CatalogoJefes.crearAgresivo();
             Mazo mazo=new Mazo(List.of(new Golpe(),new Golpe(),new Golpe(),new Pocion(),new Pocion(),
             new Escudo(),new Escudo(),new Escudo(),new GolpeFuerte(), new GolpeDoble(),
