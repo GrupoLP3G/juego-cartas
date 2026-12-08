@@ -26,7 +26,6 @@ public class MenuAcciones extends JMenuBar implements ObservadorPartida {
         deshacer.addActionListener(evento -> controlador.deshacer());
         rehacer.addActionListener(evento -> controlador.rehacer());
 
-        acciones.add(deshacer);
         JMenuItem verHistorial = new JMenuItem("Ver historial");
         verHistorial.addActionListener(evento -> {
             PanelHistorial panel = new PanelHistorial();
@@ -37,9 +36,10 @@ public class MenuAcciones extends JMenuBar implements ObservadorPartida {
                     "Historial de partidas", JOptionPane.PLAIN_MESSAGE);
         });
 
+        acciones.add(deshacer);
+        acciones.add(rehacer);
         acciones.addSeparator();
         acciones.add(verHistorial);
-        acciones.add(rehacer);
         add(acciones);
 
         actualizarOpciones();
