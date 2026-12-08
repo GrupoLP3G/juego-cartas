@@ -19,7 +19,9 @@ public class PanelJugador extends JPanel implements ObservadorPartida {
     private final JLabel veneno = new JLabel();
 
     public PanelJugador() {
-        setLayout(new GridLayout(2, 2, 20, 12));
+        // Organiza los datos verticalmente
+        setLayout(new GridLayout(4, 1, 0, 12));
+
         setBackground(EstiloPixel.PANEL);
         setBorder(BorderFactory.createCompoundBorder(
                 EstiloPixel.BORDE_PANEL,

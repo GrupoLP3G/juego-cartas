@@ -1,7 +1,7 @@
 package juego.vista;
 
 import java.awt.BorderLayout;
-import java.awt.GridLayout;
+import java.awt.Dimension;
 import javax.swing.*;
 import juego.controlador.ControladorJuego;
 import juego.modelo.ObservadorPartida;
@@ -13,6 +13,7 @@ public class VentanaPrincipal extends JFrame implements ObservadorPartida {
 
     public VentanaPrincipal(Partida partida, ControladorJuego controlador) {
         super("Juego de cartas");
+
         MenuAcciones menuAcciones = new MenuAcciones(controlador);
         setJMenuBar(menuAcciones);
         partida.agregarObservador(menuAcciones);
@@ -22,26 +23,30 @@ public class VentanaPrincipal extends JFrame implements ObservadorPartida {
         PanelMano panelMano = new PanelMano(controlador);
         PanelBitacora panelBitacora = new PanelBitacora();
 
-        JPanel estados = new JPanel(new GridLayout(1, 2, 8, 0));
-        estados.setOpaque(false);
-        estados.add(panelJugador);
-        estados.add(panelJefe);
+        // Tamaño de los paneles laterales
+        panelJugador.setPreferredSize(new Dimension(200, 0));
+        panelBitacora.setPreferredSize(new Dimension(200, 0));
 
+        // Botón terminar turno
         terminarTurno.setBackground(EstiloPixel.DORADO);
         terminarTurno.setForeground(EstiloPixel.BORDE);
         terminarTurno.setEnabled(false);
         terminarTurno.addActionListener(evento -> controlador.terminarTurno());
 
+        // Zona inferior con las cartas y el botón
         JPanel zonaInferior = new JPanel(new BorderLayout(8, 0));
         zonaInferior.setOpaque(false);
         zonaInferior.add(panelMano, BorderLayout.CENTER);
         zonaInferior.add(terminarTurno, BorderLayout.EAST);
 
+        // Distribución principal de la ventana
         JPanel contenido = new JPanel(new BorderLayout(8, 8));
         contenido.setBackground(EstiloPixel.FONDO);
         contenido.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        contenido.add(estados, BorderLayout.NORTH);
-        contenido.add(panelBitacora, BorderLayout.CENTER);
+
+        contenido.add(panelJugador, BorderLayout.WEST);
+        contenido.add(panelJefe, BorderLayout.CENTER);
+        contenido.add(panelBitacora, BorderLayout.EAST);
         contenido.add(zonaInferior, BorderLayout.SOUTH);
 
         setContentPane(contenido);
@@ -68,6 +73,6 @@ public class VentanaPrincipal extends JFrame implements ObservadorPartida {
 
     @Override
     public void alRegistrarMensaje(String mensaje) {
-        // PanelBitacora ya recibe los mensajes directamente de la partida.
+        // PanelBitacora ya recibe los mensajes directamente.
     }
 }
