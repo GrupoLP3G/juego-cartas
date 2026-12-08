@@ -1,18 +1,15 @@
 package juego.vista;
 
 import java.awt.BorderLayout;
+import java.util.List;
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
+import juego.persistencia.RegistroPartida;
 
 public class PanelHistorial extends JPanel {
 
-    private final DefaultTableModel modelo = new DefaultTableModel() {
-        @Override
-        public boolean isCellEditable(int fila, int columna) {
-            return false;
-        }
-    };
+    private final HistorialTableModel modelo = new HistorialTableModel();
 
     private final JLabel aviso = new JLabel("Sin registros para mostrar.");
 
@@ -34,18 +31,24 @@ public class PanelHistorial extends JPanel {
         tabla.setSelectionBackground(EstiloPixel.AZUL);
         tabla.setSelectionForeground(EstiloPixel.BORDE);
 
+        // Ordenar al hacer clic en el título de cada columna
+        tabla.setRowSorter(new TableRowSorter<>(modelo));
+
+        // La columna 3 (Resultado) se pinta con el renderer propio
+        tabla.getColumnModel().getColumn(3).setCellRenderer(new ResultadoRenderer());
+
         aviso.setForeground(EstiloPixel.TEXTO);
         add(new JScrollPane(tabla), BorderLayout.CENTER);
         add(aviso, BorderLayout.SOUTH);
     }
 
-    public void mostrarHistorial(String[] columnas, Object[][] filas) {
+    public void mostrarHistorial(List<RegistroPartida> registros) {
         if (!SwingUtilities.isEventDispatchThread()) {
-            SwingUtilities.invokeLater(() -> mostrarHistorial(columnas, filas));
+            SwingUtilities.invokeLater(() -> mostrarHistorial(registros));
             return;
         }
 
-        modelo.setDataVector(filas, columnas);
-        aviso.setVisible(modelo.getRowCount() == 0);
+        modelo.setRegistros(registros);
+        aviso.setVisible(registros.isEmpty());
     }
 }

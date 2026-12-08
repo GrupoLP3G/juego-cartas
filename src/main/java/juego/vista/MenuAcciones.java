@@ -2,6 +2,7 @@ package juego.vista;
 
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
+import java.util.List;
 import javax.swing.*;
 import juego.controlador.ControladorJuego;
 import juego.modelo.ObservadorPartida;
@@ -30,8 +31,7 @@ public class MenuAcciones extends JMenuBar implements ObservadorPartida {
         JMenuItem verHistorial = new JMenuItem("Ver historial");
         verHistorial.addActionListener(evento -> {
             PanelHistorial panel = new PanelHistorial();
-            String[] columnas = {"Jugador", "Jefe", "Resultado", "Turnos"};
-            panel.mostrarHistorial(columnas, new Object[0][]);
+            panel.mostrarHistorial(List.of());
 
             JOptionPane.showMessageDialog(this, panel,
                     "Historial de partidas", JOptionPane.PLAIN_MESSAGE);
@@ -58,6 +58,6 @@ public class MenuAcciones extends JMenuBar implements ObservadorPartida {
 
     @Override
     public void alRegistrarMensaje(String mensaje) {
- 	       // Los mensajes los muestra la bitácora.
+        // Los mensajes los muestra la bitácora.
     }
 }
