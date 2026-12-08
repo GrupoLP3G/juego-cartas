@@ -4,8 +4,11 @@ import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 import juego.excepciones.PersistenciaException;
 
 public class RepositorioHistorial
@@ -67,5 +70,37 @@ public class RepositorioHistorial
         {
             throw new PersistenciaException("No se pudo guardar la partida");
         }
+    }
+
+    public List<RegistroPartida> cargar() throws PersistenciaException
+    {
+        List<RegistroPartida> registros = new ArrayList<>();
+
+        // De la más nueva a la más vieja: el id más alto es la última partida guardada
+        String sql = "SELECT fecha, nombre_jugador, nombre_jefe, victoria, turnos, vida_restante "
+                + "FROM partidas ORDER BY id DESC";
+
+        try (Connection conexion = DriverManager.getConnection("jdbc:sqlite:" + ruta);
+             Statement sentencia = conexion.createStatement();
+             ResultSet resultado = sentencia.executeQuery(sql))
+        {
+            while (resultado.next())
+            {
+                RegistroPartida registro = new RegistroPartida(
+                        resultado.getString("fecha"),
+                        resultado.getString("nombre_jugador"),
+                        resultado.getString("nombre_jefe"),
+                        resultado.getInt("victoria") == 1,
+                        resultado.getInt("turnos"),
+                        resultado.getInt("vida_restante"));
+                registros.add(registro);
+            }
+        }
+        catch (SQLException e)
+        {
+            throw new PersistenciaException("No se pudo cargar el historial de partidas");
+        }
+
+        return registros;
     }
 }
