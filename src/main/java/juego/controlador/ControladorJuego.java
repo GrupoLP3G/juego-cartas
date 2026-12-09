@@ -80,7 +80,8 @@ public class ControladorJuego
         {
             estado="GANASTE";
         }else estado="Perdiste";
-        JOptionPane.showMessageDialog(null, estado+" en el turno "+this.partida.getTurno());
+        JOptionPane.showMessageDialog(null, estado+" en el turno "+this.partida.getTurno()
+        +" Puedes usar el menu Juego para salir o jugar denuevo ");
     }
     public void cargarHistorial(PanelHistorial panel)
     {
