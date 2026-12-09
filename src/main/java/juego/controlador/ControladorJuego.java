@@ -122,7 +122,7 @@ public class ControladorJuego
                 {
                     get();
                     JOptionPane.showMessageDialog(null, "Historial exportado");
-                }catch(Exception e){mostrarError(e.getMessage());}
+                }catch(Exception e){mostrarError("No se pudo exportar el historial");}
             }
         };
         tarea.execute();

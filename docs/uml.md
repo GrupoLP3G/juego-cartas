@@ -1,6 +1,6 @@
 # Diagramas UML
 
-## 1. Cartas (herencia y polimorfismo)
+## 1. Strategy (cartas)
 
 ```mermaid
 classDiagram
@@ -24,7 +24,9 @@ classDiagram
         DEFENSA
         APOYO
     }
-    class Partida
+    class Partida {
+        +jugarCarta(int posicion) void
+    }
     class Golpe
     class GolpeFuerte
     class GolpeDoble
@@ -43,10 +45,11 @@ classDiagram
     Carta <|-- Pocion
     Carta <|-- Robo
     Carta --> TipoCarta : tipo
+    Partida --> Carta : jugarCarta llama a carta.aplicar(this)
     Carta ..> Partida : usa en aplicar
 ```
 
-Muestra la herencia: `Carta` es abstracta y las cartas concretas la extienden. Cada carta implementa `aplicar` a su manera (polimorfismo). `Carta` guarda su `TipoCarta` y usa `Partida` solo como parámetro.
+Roles: `Partida` es el **contexto** (en `jugarCarta` llama a `carta.aplicar(this)` sin saber qué carta es), `Carta` es la **estrategia abstracta** y Golpe, Golpe fuerte, Golpe doble, Contraataque, Escudo, Muro, Poción y Robo son las **estrategias concretas**. El jugador elige la estrategia en tiempo de ejecución al hacer clic en una carta, sin `if` ni `switch` sobre el tipo.
 
 ## 2. Strategy (jefes)
 

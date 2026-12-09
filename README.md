@@ -15,7 +15,7 @@ Proyecto del curso Lenguajes de Programación III (LP3). Hecho en Java con Swing
 
 - **MVC:** el modelo (`juego.modelo`) no usa Swing; la vista (`juego.vista`) muestra la partida y el controlador (`juego.controlador`) conecta ambos.
 - **Observer:** `Partida` avisa a la ventana y a los paneles cuando cambia.
-- **Strategy:** el jefe tiene una estrategia activa (normal o rabia) que decide su acción.
+- **Strategy:** las cartas son estrategias (`Partida` usa `carta.aplicar` sin saber cuál es) y el jefe tiene una estrategia activa (normal o rabia) que cambia al entrar en rabia.
 - **Command:** cada jugada es un comando que se puede deshacer y rehacer; las acciones del jefe son comandos sin deshacer.
 - **Persistencia:** `juego.persistencia` guarda y carga el historial con JDBC y SQLite, sin conocer el modelo ni la vista.
 
