@@ -7,10 +7,12 @@ import juego.excepciones.PersistenciaException;
 import juego.modelo.Partida;
 import juego.persistencia.RegistroPartida;
 import juego.persistencia.RepositorioHistorial;
-
+import juego.vista.PanelHistorial;
+import java.util.List;
 import java.time.LocalDate;
 
 import javax.swing.JOptionPane;
+import javax.swing.SwingWorker;
 //Controlador conecta el modelo y la vista(MVC) 
 //Command(Cliente): en jugarcarta creamos el comando 
 public class ControladorJuego 
@@ -53,8 +55,14 @@ public class ControladorJuego
             guardarSiTermino();
         }catch (JuegoException e){mostrarError(e.getMessage());}
     }
-    public boolean puedeDeshacer(){return this.historial.puedeDeshacer();}
-    public boolean puedeRehacer(){return this.historial.puedeRehacer();}
+    public boolean puedeDeshacer()
+    {  
+        return !this.partida.isTerminada()&&this.historial.puedeDeshacer();
+    }
+    public boolean puedeRehacer()
+    {
+        return !this.partida.isTerminada()&&this.historial.puedeRehacer();
+    }
     private void guardarSiTermino()
     {
         if(!this.partida.isTerminada())return ;
@@ -67,5 +75,25 @@ public class ControladorJuego
             repositorioHistorial.guardar(registroPartida);
             this.partidaGuardada=true;
         }catch(PersistenciaException e){mostrarError(e.getMessage());}
+    }
+    public void cargarHistorial(PanelHistorial panel)
+    {
+        SwingWorker<List<RegistroPartida>,Void> tarea=new SwingWorker<>() 
+        {
+            @Override
+            protected List<RegistroPartida> doInBackground()throws Exception
+            {
+                return repositorioHistorial.cargar();
+            }
+            @Override
+            protected void done()
+            {
+                try
+                {
+                    panel.mostrarHistorial(get());
+                }catch(Exception e){mostrarError(e.getMessage());}
+            }
+        };
+        tarea.execute();
     }
 }

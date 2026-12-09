@@ -30,7 +30,7 @@ public class MenuAcciones extends JMenuBar implements ObservadorPartida {
         JMenuItem verHistorial = new JMenuItem("Ver historial");
         verHistorial.addActionListener(evento -> {
             PanelHistorial panel = new PanelHistorial();
-            panel.mostrarHistorial(List.of());
+            controlador.cargarHistorial(panel);
 
             JOptionPane.showMessageDialog(this, panel,
                     "Historial de partidas", JOptionPane.PLAIN_MESSAGE);
