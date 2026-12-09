@@ -8,14 +8,15 @@ import juego.modelo.Partida;
 import juego.persistencia.RegistroPartida;
 import juego.persistencia.RepositorioHistorial;
 import juego.vista.PanelHistorial;
+import java.io.File;
 import java.util.List;
 import java.time.LocalDate;
 
 import javax.swing.JOptionPane;
 import javax.swing.SwingWorker;
-//Controlador conecta el modelo y la vista(MVC) 
-//Command(Cliente): en jugarcarta creamos el comando 
-public class ControladorJuego 
+//Controlador conecta el modelo y la vista(MVC)
+//Command(Cliente): en jugarcarta creamos el comando
+public class ControladorJuego
 {
     private Partida partida;
     private HistorialComandos historial;
@@ -36,7 +37,7 @@ public class ControladorJuego
             this.historial.ejecutar(new JugarCartaComando(this.partida,posicion));
             guardarSiTermino();
         }catch (JuegoException e){mostrarError(e.getMessage());}
-    }    
+    }
     public void terminarTurno()
     {
         try
@@ -56,7 +57,7 @@ public class ControladorJuego
         }catch (JuegoException e){mostrarError(e.getMessage());}
     }
     public boolean puedeDeshacer()
-    {  
+    {
         return !this.partida.isTerminada()&&this.historial.puedeDeshacer();
     }
     public boolean puedeRehacer()
@@ -67,8 +68,8 @@ public class ControladorJuego
     {
         if(!this.partida.isTerminada())return ;
         if(partidaGuardada)return ;
-        RegistroPartida registroPartida=new RegistroPartida(LocalDate.now().toString(), 
-        this.partida.getJugador().getNombre(), this.partida.getJefe().getNombre(), 
+        RegistroPartida registroPartida=new RegistroPartida(LocalDate.now().toString(),
+        this.partida.getJugador().getNombre(), this.partida.getJefe().getNombre(),
         this.partida.isGanada(), this.partida.getTurno(), this.partida.getJugador().getVida());
         try
         {
@@ -84,7 +85,7 @@ public class ControladorJuego
     }
     public void cargarHistorial(PanelHistorial panel)
     {
-        SwingWorker<List<RegistroPartida>,Void> tarea=new SwingWorker<>() 
+        SwingWorker<List<RegistroPartida>,Void> tarea=new SwingWorker<>()
         {
             @Override
             protected List<RegistroPartida> doInBackground()throws Exception
@@ -97,6 +98,29 @@ public class ControladorJuego
                 try
                 {
                     panel.mostrarHistorial(get());
+                }catch(Exception e){mostrarError(e.getMessage());}
+            }
+        };
+        tarea.execute();
+    }
+    public void exportarHistorial(File archivo)
+    {
+        SwingWorker<Void,Void> tarea=new SwingWorker<>()
+        {
+            @Override
+            protected Void doInBackground()throws Exception
+            {
+                List<RegistroPartida> registros=repositorioHistorial.cargar();
+                repositorioHistorial.exportarCsv(registros, archivo);
+                return null;
+            }
+            @Override
+            protected void done()
+            {
+                try
+                {
+                    get();
+                    JOptionPane.showMessageDialog(null, "Historial exportado");
                 }catch(Exception e){mostrarError(e.getMessage());}
             }
         };
