@@ -1,7 +1,11 @@
 package juego.modelo;
 
 import juego.modelo.jefes.Jefe;
-
+//No es un rol de Command , pero lo ayuda 
+//Ayuda a JugarCartaComando para que se puedan sacar fotos al estado de la partida(jugador,jefe,mazo y el truno)
+//Nesecitamos la copias separadas ya que no que remos que se modifiquen por ningun motivo .
+//Con la foto si dañan al jugador la foto se mantiene intacta, 
+// EstadoPartida solo se crea en Partida que es donde puede cambiar el estado de la partida
 public class EstadoPartida 
 {
     Jugador jugador;

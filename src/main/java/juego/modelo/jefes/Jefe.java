@@ -1,7 +1,6 @@
 package juego.modelo.jefes;
-
 import juego.modelo.Jugador;
-
+//Strategy(contexto):Podemos cambiar de estrategia con setEstrategia , que cambia cuando el jefe entra en rabia
 public class Jefe 
 {
     private String nombre;
@@ -62,6 +61,7 @@ public class Jefe
             if(this.vida<0)this.vida=0;
         }
     }
+
     public void decidirIntencion(Jugador jugador)
     {this.intencion=this.estrategia.elegirAccion(this, jugador);} 
     public boolean estaEnRabia(){return this.vida*100<=this.vidaMaxima*this.porcentajeRabia;}

@@ -33,7 +33,6 @@ public class PanelBitacora extends JPanel implements ObservadorPartida {
         desplazamiento.setBorder(null);
         add(desplazamiento, BorderLayout.CENTER);
     }
-
     @Override
     public void alCambiarPartida(Partida partida) {
         // La bitácora se actualiza cuando recibe un mensaje.
@@ -45,7 +44,6 @@ public class PanelBitacora extends JPanel implements ObservadorPartida {
             SwingUtilities.invokeLater(() -> alRegistrarMensaje(mensaje));
             return;
         }
-
         mensajes.append(mensaje + "\n");
         mensajes.setCaretPosition(mensajes.getDocument().getLength());
     }

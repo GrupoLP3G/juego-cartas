@@ -4,7 +4,10 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 import juego.excepciones.JuegoException;
-
+//Command(Invocador):Tenemos dos pilas una guarda los comandos deshechos(pilaRehacer) 
+// y la otra los comandos ya ejecutados(pilaDeshacer),
+// el controlador los llama (ejecutar,deshacer,rehacer), luego el historial llama al ejecutar del comando
+//Cuando juegas una carta nueva la añadimos a la pilaDeshacer
 public class HistorialComandos 
 {
     private Deque<Comando> pilaDeshacer;

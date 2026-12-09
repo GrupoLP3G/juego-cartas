@@ -1,13 +1,17 @@
 package juego.modelo;
 import java.util.ArrayList;
 import java.util.List;
-
 import juego.excepciones.EnergiaInsuficienteException;
 import juego.excepciones.JuegoException;
 import juego.excepciones.PartidaTerminadaException;
 import juego.modelo.cartas.Carta;
-import juego.modelo.jefes.EstrategiaJefe;
 import juego.modelo.jefes.Jefe;
+// Clase principal del modelo (MVC): tiene las reglas del juego.
+// - Observer: es el sujeto. Avisa a los observadores con notificarCambio() y registrar().
+// - Strategy: es el contexto de las cartas (usa carta.aplicar sin saber cuál es)
+//   y cambia la estrategia del jefe con setEstrategia al entrar en rabia.
+// - Command(receptor): es el receptor de JugarCartaComando, y guardarEstado/restaurarEstado
+//   permiten deshacer. También es el invocador de las acciones del jefe (terminarTurno).
 public class Partida 
 {
     private Jugador jugador;
@@ -82,6 +86,7 @@ public class Partida
         this.jefe.recibirDanio(danioFinal);
         boolean estaEnRabia=this.jefe.estaEnRabia();
         registrar("Hiciste "+danioFinal+" de daño a "+this.jefe.getNombre());
+        //Aqui sucede el cambio de estrategia 
         if(!estabaEnRabia&& estaEnRabia)
         {
             registrar(this.jefe.getNombre()+" se enojo");
@@ -145,7 +150,9 @@ public class Partida
         registrar(this.jefe.getNombre()+" te enveneno");
 
     }
+    //Attach:Añade un observador 
     public void agregarObservador(ObservadorPartida observador){this.observadores.add(observador);}
+    //Detach:Para quitar o eliminar un observador
     public void quitarObservador(ObservadorPartida observador){this.observadores.remove(observador);}
     private int aplicarDebilidad(int valor)
     {
@@ -157,6 +164,7 @@ public class Partida
         if(this.jugador.estaAgotado())return danio*3/2;
         return danio;
     }
+    //Para que cada observador pueda saber que cambio en la partida (notiFy)
     private void notificarCambio()
     {
         for(ObservadorPartida observador:this.observadores)
@@ -177,6 +185,7 @@ public class Partida
             observador.alRegistrarMensaje(mensaje);
         }
     }
+    //Este metodo nos sirve para el Comando nesecitamos poder guardar el estado de la partida 
     public EstadoPartida guardarEstado()
     {
         return  new EstadoPartida(new Jugador(jugador), new Jefe(jefe), new Mazo(mazo),turno);
@@ -189,5 +198,4 @@ public class Partida
         this.turno=estado.getTurno();
         notificarCambio();
     }
-
 }

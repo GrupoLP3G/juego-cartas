@@ -1,7 +1,7 @@
 package juego.modelo.jefes;
 
 import juego.modelo.Partida;
-
+//Command(Comando concreto):implementa ejecutar , en este caso ejecuta un ataque doble
 public class AtaqueDoble implements AccionJefe
 {
     private String nombre;

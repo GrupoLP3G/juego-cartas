@@ -5,7 +5,8 @@ import juego.comandos.JugarCartaComando;
 import juego.excepciones.JuegoException;
 import juego.modelo.Partida;
 import javax.swing.JOptionPane;
-
+//Controlador conecta el modelo y la vista(MVC)
+//Command(): en jugarcarta creamos el comando 
 public class ControladorJuego 
 {
     private Partida partida;
