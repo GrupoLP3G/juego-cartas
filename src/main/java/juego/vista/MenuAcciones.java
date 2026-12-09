@@ -2,6 +2,7 @@ package juego.vista;
 
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
+import java.io.File;
 
 import javax.swing.*;
 
@@ -37,6 +38,16 @@ public class MenuAcciones extends JMenuBar implements ObservadorPartida {
             JOptionPane.showMessageDialog(this, panel,
                     "Historial de partidas", JOptionPane.PLAIN_MESSAGE);
         });
+
+        JMenuItem exportar = new JMenuItem("Exportar historial (CSV)");
+        exportar.addActionListener(evento -> {
+            JFileChooser selector = new JFileChooser();
+            selector.setSelectedFile(new File("historial.csv"));
+            if (selector.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
+                controlador.exportarHistorial(selector.getSelectedFile());
+            }
+        });
+
         JMenu juego=new JMenu("Juego");
         JMenuItem nuevaPartida=new JMenuItem("Nueva Partida");
         nuevaPartida.addActionListener(evento->
@@ -53,6 +64,7 @@ public class MenuAcciones extends JMenuBar implements ObservadorPartida {
         acciones.add(rehacer);
         acciones.addSeparator();
         acciones.add(verHistorial);
+        acciones.add(exportar);
         add(acciones);
 
         actualizarOpciones();
