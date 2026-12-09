@@ -4,13 +4,16 @@ import java.awt.BorderLayout;
 import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import juego.controlador.ControladorJuego;
+import juego.excepciones.PersistenciaException;
 import juego.modelo.Jugador;
 import juego.modelo.Mazo;
 import juego.modelo.Partida;
 import juego.modelo.cartas.Golpe;
 import juego.modelo.jefes.CatalogoJefes;
+import juego.persistencia.RepositorioHistorial;
 import juego.vista.PanelJefe;
 
 public class PruebaPanelJefe {
@@ -20,7 +23,16 @@ public class PruebaPanelJefe {
             Jugador jugador = new Jugador("Sebastián");
             Mazo mazo = new Mazo(List.of(new Golpe(), new Golpe(), new Golpe()));
             Partida partida = new Partida(jugador, CatalogoJefes.crearAgresivo(), mazo);
-            ControladorJuego controlador = new ControladorJuego(partida);
+                RepositorioHistorial repositorio;
+            try
+            {
+                repositorio=new RepositorioHistorial("datos/historial.db");
+            }catch(PersistenciaException e )
+            {
+                JOptionPane.showMessageDialog(null, e.getMessage());
+                return ;
+            }
+            ControladorJuego controlador = new ControladorJuego(partida,repositorio);
 
             PanelJefe panel = new PanelJefe();
             partida.agregarObservador(panel);

@@ -21,13 +21,11 @@ public class HistorialTableModel extends AbstractTableModel
     {
         return registros.size();
     }
-
     @Override
     public int getColumnCount()
     {
         return columnas.length;
     }
-
     @Override
     public String getColumnName(int columna)
     {
