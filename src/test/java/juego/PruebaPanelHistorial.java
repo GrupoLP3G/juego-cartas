@@ -1,7 +1,9 @@
 package juego;
 
+import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
+import juego.persistencia.RegistroPartida;
 import juego.vista.PanelHistorial;
 
 public class PruebaPanelHistorial {
@@ -9,12 +11,11 @@ public class PruebaPanelHistorial {
         SwingUtilities.invokeLater(() -> {
             PanelHistorial panel = new PanelHistorial();
 
-            String[] columnas = {"Jugador", "Jefe", "Resultado", "Turnos"};
-            Object[][] partidas = {
-                {"Nachok", "Diablo", "Victoria", 5},
-                {"Nachok", "Diablo", "Derrota", 8}
-            };
-            panel.mostrarHistorial(columnas, partidas);
+            List<RegistroPartida> partidas = List.of(
+                new RegistroPartida("2026-11-22 21:05", "Nachok", "Diablo", true, 5, 30),
+                new RegistroPartida("2026-11-21 15:30", "Nachok", "Diablo", false, 8, 0)
+            );
+            panel.mostrarHistorial(partidas);
 
             JFrame ventana = new JFrame("Prueba del historial");
             ventana.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
