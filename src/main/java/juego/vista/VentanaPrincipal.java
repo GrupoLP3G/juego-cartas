@@ -2,6 +2,8 @@ package juego.vista;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import javax.swing.*;
 import juego.controlador.ControladorJuego;
 import juego.modelo.ObservadorPartida;
@@ -59,6 +61,18 @@ public class VentanaPrincipal extends JFrame implements ObservadorPartida {
         partida.agregarObservador(panelMano);
         partida.agregarObservador(panelBitacora);
         partida.agregarObservador(this);
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent evento) {
+                partida.quitarObservador(menuAcciones);
+                partida.quitarObservador(panelJugador);
+                partida.quitarObservador(panelJefe);
+                partida.quitarObservador(panelMano);
+                partida.quitarObservador(panelBitacora);
+                partida.quitarObservador(VentanaPrincipal.this);
+            }
+        });
     }
 
     @Override
