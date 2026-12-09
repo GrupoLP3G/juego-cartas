@@ -2,8 +2,10 @@ package juego.vista;
 
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
-import java.util.List;
+
 import javax.swing.*;
+
+import juego.Main;
 import juego.controlador.ControladorJuego;
 import juego.modelo.ObservadorPartida;
 import juego.modelo.Partida;
@@ -35,7 +37,18 @@ public class MenuAcciones extends JMenuBar implements ObservadorPartida {
             JOptionPane.showMessageDialog(this, panel,
                     "Historial de partidas", JOptionPane.PLAIN_MESSAGE);
         });
-
+        JMenu juego=new JMenu("Juego");
+        JMenuItem nuevaPartida=new JMenuItem("Nueva Partida");
+        nuevaPartida.addActionListener(evento->
+            {
+                SwingUtilities.getWindowAncestor(this).dispose();
+                Main.iniciarJuego();
+            });
+        JMenuItem salir =new JMenuItem("Salir");
+        salir.addActionListener(evento->System.exit(0));
+        juego.add(nuevaPartida);
+        juego.add(salir);
+        add(juego);
         acciones.add(deshacer);
         acciones.add(rehacer);
         acciones.addSeparator();

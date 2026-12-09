@@ -22,11 +22,9 @@ import juego.persistencia.RepositorioHistorial;
 import juego.vista.DialogoNuevaPartida;
 import juego.vista.VentanaPrincipal;
 public class Main {
-    public static void main(String[] args) 
+    public static void iniciarJuego()
     {
-        SwingUtilities.invokeLater(()->
-        {
-            String nombre = DialogoNuevaPartida.pedirNombre();
+        String nombre = DialogoNuevaPartida.pedirNombre();
             if (nombre == null) {
                 return;
             }
@@ -49,6 +47,9 @@ public class Main {
             VentanaPrincipal ventana=new VentanaPrincipal(partida,controlador);
             ventana.setVisible(true);
             controlador.iniciar();
-        });
+    }
+    public static void main(String[] args) 
+    {
+        SwingUtilities.invokeLater(()->iniciarJuego());
     }
 }
