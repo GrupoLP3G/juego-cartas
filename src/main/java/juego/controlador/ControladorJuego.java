@@ -75,6 +75,12 @@ public class ControladorJuego
             repositorioHistorial.guardar(registroPartida);
             this.partidaGuardada=true;
         }catch(PersistenciaException e){mostrarError(e.getMessage());}
+        String estado;
+        if(this.partida.isGanada())
+        {
+            estado="GANASTE";
+        }else estado="Perdiste";
+        JOptionPane.showMessageDialog(null, estado+" en el turno "+this.partida.getTurno());
     }
     public void cargarHistorial(PanelHistorial panel)
     {
