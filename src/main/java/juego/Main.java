@@ -8,7 +8,6 @@ import juego.excepciones.PersistenciaException;
 import juego.modelo.Jugador;
 import juego.modelo.Mazo;
 import juego.modelo.Partida;
-import juego.modelo.cartas.Antidoto;
 import juego.modelo.cartas.Contraataque;
 import juego.modelo.cartas.Escudo;
 import juego.modelo.cartas.Golpe;
@@ -44,7 +43,7 @@ public class Main {
             Jefe jefe=CatalogoJefes.crearAgresivo();
             Mazo mazo=new Mazo(List.of(new Golpe(),new Golpe(),new Golpe(),new Pocion(),new Pocion(),
             new Escudo(),new Escudo(),new Escudo(),new GolpeFuerte(), new GolpeDoble(),
-            new Contraataque(), new Muro(),new Antidoto(),new Robo()));
+            new Contraataque(), new Muro(),new Robo()));
             Partida partida=new Partida(jugador, jefe, mazo);
             ControladorJuego controlador=new ControladorJuego(partida,repositorio);
             VentanaPrincipal ventana=new VentanaPrincipal(partida,controlador);

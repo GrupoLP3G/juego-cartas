@@ -79,14 +79,8 @@ public class PanelJefe extends JPanel implements ObservadorPartida {
 
         // Empezamos de cero para que desaparezcan los estados que ya terminaron.
         String texto = "";
-        if (jefe.estaEnRabia()) {
-            texto += "EN RABIA   ";
-        }
-        if (jefe.getArmadura() > 0) {
-            texto += "Armadura: " + jefe.getArmadura() + "   ";
-        }
-        if (jefe.isEnGuardia()) {
-            texto += "EN GUARDIA";
+        if (jefe.estaEnRabia() && jefe.estaVivo()) {
+            texto += "EN RABIA";
         }
         estados.setText(texto.trim());
     }

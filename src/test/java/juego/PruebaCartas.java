@@ -5,7 +5,6 @@ import java.util.List;
 import juego.modelo.Jugador;
 import juego.modelo.Mazo;
 import juego.modelo.Partida;
-import juego.modelo.cartas.Antidoto;
 import juego.modelo.cartas.Carta;
 import juego.modelo.cartas.Contraataque;
 import juego.modelo.cartas.Golpe;
@@ -40,26 +39,12 @@ public class PruebaCartas
         System.out.println("Esperado: " + esperado);
     }
 
-    private static void probarAntidoto()
-    {
-        ObservadorNumeros numeros = new ObservadorNumeros();
-        ObservadorBitacora bitacora = new ObservadorBitacora();
-        Partida partida = crearPartida(numeros, bitacora);
-        System.out.println("---- Antidoto ----");
-        partida.envenenarJugador(3);
-        numeros.alCambiarPartida(partida);
-        new Antidoto().aplicar(partida);
-        numeros.alCambiarPartida(partida);
-        System.out.println("Esperado: Veneno:3 y luego Veneno:0");
-    }
-
     public static void main(String[] args)
     {
         probarCarta(new GolpeFuerte(), "Jefe:90");
         probarCarta(new GolpeDoble(), "Jefe:92");
         probarCarta(new Contraataque(), "Jefe:97 y Escudo:3");
         probarCarta(new Muro(), "Escudo:10");
-        probarAntidoto();
         probarCarta(new Robo(), "Mano:2");
     }
 } 

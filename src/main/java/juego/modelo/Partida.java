@@ -35,17 +35,6 @@ public class Partida
     {
         this.turno++;
         this.jugador.reiniciarEscudo();
-        if(this.jugador.getMarcasVeneno()>0)
-        {
-            this.jugador.perderVida(this.jugador.getMarcasVeneno());
-            registrar("El veneno te quito de "+this.jugador.getMarcasVeneno()+" vida");
-        }
-        anunciarFinSiTermino();
-        if (isTerminada())
-        {
-            notificarCambio();
-            return;
-        }
         robarCartas(CARTAS_EN_MANO-this.jugador.getMano().size());
         this.jefe.decidirIntencion(this.jugador);
         registrar("Comienza el turno "+this.turno);
@@ -69,7 +58,6 @@ public class Partida
     public void terminarTurno()throws PartidaTerminadaException
     {
         if(isTerminada())throw new PartidaTerminadaException();
-        this.jefe.perderDefensas();
         this.jefe.getIntencion().ejecutar(this);
         if(isTerminada())
         {
@@ -92,23 +80,6 @@ public class Partida
             registrar(this.jefe.getNombre()+" se enojo");
             this.jefe.setEstrategia(this.jefe.getEstrategiaRabia());
         }
-        if(this.jefe.isEnGuardia())
-        {
-            int danioDevuelto=danioFinal/2;
-            this.jugador.recibirDanio(danioDevuelto);
-            registrar(this.jefe.getNombre()+" te regreso "+danioDevuelto+" de daño");
-        }
-
-    }
-    public void blindarJefe(int cantidad)
-    {
-        this.jefe.agregarArmadura(cantidad);
-        registrar(this.jefe.getNombre()+" gana "+cantidad+" de armadura");
-    }
-    public void ponerJefeEnGuardia()
-    {
-        this.jefe.ponerseEnGuardia();
-        registrar(this.jefe.getNombre()+" se pone en guardia");
     }
     public void agregarEscudo(int cantidad)
     {
@@ -124,11 +95,6 @@ public class Partida
         int vidaRecuperada=this.jugador.getVida()-vidaAntes;
         registrar("Recuperaste "+vidaRecuperada+" de vida");
     }
-    public void quitarVeneno()
-    {
-        this.jugador.quitarVeneno();
-        registrar("Te curaste del veneno");
-    }
     public void robarCartas(int cantidad)
     {
         for(int i=0;i<cantidad;i++)
@@ -143,12 +109,6 @@ public class Partida
         int danioFinal=aplicarVulnerabilidad(danio);
         this.jugador.recibirDanio(danioFinal);
         registrar(this.jefe.getNombre()+" te hizo "+danioFinal+" de daño");
-    }
-    public void envenenarJugador(int marcas)
-    {
-        this.jugador.agregarVeneno(marcas);
-        registrar(this.jefe.getNombre()+" te enveneno");
-
     }
     //Attach:Añade un observador 
     public void agregarObservador(ObservadorPartida observador){this.observadores.add(observador);}

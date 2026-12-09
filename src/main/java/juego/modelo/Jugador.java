@@ -7,7 +7,7 @@ import juego.modelo.cartas.Carta;
 public class Jugador
 {
     private List<Carta> mano;
-    private int vida,escudo,energia,marcasVeneno;
+    private int vida,escudo,energia;
     private String nombre;
     private static final int VIDA_MAXIMA=30;
     private static final int ENERGIA_MAXIMA=6;
@@ -18,7 +18,6 @@ public class Jugador
         this.vida=VIDA_MAXIMA;
         this.energia=ENERGIA_MAXIMA;
         this.escudo=0;
-        this.marcasVeneno=0;
     }
     public Jugador(Jugador otro)
     {
@@ -27,14 +26,12 @@ public class Jugador
         this.vida=otro.vida;
         this.energia=otro.energia;
         this.escudo=otro.escudo;
-        this.marcasVeneno=otro.marcasVeneno;
     }
     public List<Carta> getMano(){return this.mano;}
     public String getNombre(){return this.nombre;}
     public int getVida(){return this.vida;}
     public int getEnergia(){return this.energia;}
     public int getEscudo(){return this.escudo;}
-    public int getMarcasVeneno(){return this.marcasVeneno;}
     public int getVidaMaxima(){return VIDA_MAXIMA;}
     public int getEnergiaMaxima(){return  ENERGIA_MAXIMA;}
     public void agregarCartaMano(Carta carta){this.mano.add(carta);}
@@ -61,11 +58,6 @@ public class Jugador
             if(this.vida<0){this.vida=0;}
         }
     }
-    public void perderVida(int cantidad)
-    {
-        this.vida-=cantidad;
-        if(this.vida<0){this.vida=0;}
-    }
     public void curar(int cantidad)
     {
         this.vida+=cantidad;
@@ -84,7 +76,5 @@ public class Jugador
         this.energia-=costo;
     }
     public void recuperarEnergia(){this.energia=ENERGIA_MAXIMA;}
-    public void agregarVeneno(int marcas){this.marcasVeneno+=marcas;}
-    public void quitarVeneno(){this.marcasVeneno=0;}
 }
 

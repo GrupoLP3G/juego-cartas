@@ -16,11 +16,10 @@ public class PanelJugador extends JPanel implements ObservadorPartida {
     private final JLabel vida = new JLabel();
     private final JLabel escudo = new JLabel();
     private final JLabel energia = new JLabel();
-    private final JLabel veneno = new JLabel();
 
     public PanelJugador() {
         // Organiza los datos verticalmente
-        setLayout(new GridLayout(4, 1, 0, 12));
+        setLayout(new GridLayout(3, 1, 0, 12));
 
         setBackground(EstiloPixel.PANEL);
         setBorder(BorderFactory.createCompoundBorder(
@@ -31,7 +30,6 @@ public class PanelJugador extends JPanel implements ObservadorPartida {
         agregarDato(vida, EstiloPixel.ROJO);
         agregarDato(escudo, EstiloPixel.AZUL);
         agregarDato(energia, EstiloPixel.DORADO);
-        agregarDato(veneno, EstiloPixel.VERDE);
     }
 
     private void agregarDato(JLabel etiqueta, Color color) {
@@ -51,7 +49,6 @@ public class PanelJugador extends JPanel implements ObservadorPartida {
         vida.setText("Vida: " + jugador.getVida());
         escudo.setText("Escudo: " + jugador.getEscudo());
         energia.setText("Energía: " + jugador.getEnergia());
-        veneno.setText("Veneno: " + jugador.getMarcasVeneno());
     }
 
     @Override
