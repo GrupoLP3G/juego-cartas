@@ -3,9 +3,8 @@ package juego.comandos;
 import juego.excepciones.JuegoException;
 import juego.modelo.EstadoPartida;
 import juego.modelo.Partida;
-//Command(Comando concreto):Guarda dos fotos de la partida , antes y despues , con el Comando se puede hacer y deshacer.
-//Las fotos se toman en esta clase con partida.guardarEstado() cuando se juega una carta ,en deshacer() usamos la foto del antes, 
-// y en ejecutar la de despues 
+// Command (rol: comando concreto). Guarda dos fotos de la partida con guardarEstado():
+// la de antes (la usa deshacer) y la de después (la usa rehacer, al ejecutar otra vez). 
 public class JugarCartaComando implements Comando 
 {
     private Partida partida;

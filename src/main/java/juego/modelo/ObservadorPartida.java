@@ -1,7 +1,6 @@
 package juego.modelo;
-//Patron Observer:
-//-Cada clase que quiera enterarse de algun cambio la implementa 
-//(La implementan los paneles de la vista)
+// Observer (rol: observador). Lo implementa cada vista que quiere enterarse
+// de los cambios de la partida (los paneles, el menú y la ventana).
 public interface ObservadorPartida
 { 
     public void alCambiarPartida(Partida partida);

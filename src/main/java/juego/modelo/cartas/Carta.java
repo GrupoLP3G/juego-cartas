@@ -1,7 +1,7 @@
 package juego.modelo.cartas;
 import juego.modelo.Partida;
-//Strategy(rol):Estrategia(abstracta) , usamos el contrato (aplicar) , 
-// que cada carta debera de aplicar. La Partida usa la carta sin saber cual es
+// Strategy (rol: estrategia abstracta). Define aplicar(), que cada carta implementa
+// a su manera. Partida usa la carta sin saber cuál es.
 public abstract class Carta 
 {
     private String nombre;
