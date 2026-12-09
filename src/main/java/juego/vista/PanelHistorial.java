@@ -16,6 +16,9 @@ public class PanelHistorial extends JPanel {
     private final JComboBox<String> filtro =
             new JComboBox<>(new String[]{"Todas", "Victorias", "Derrotas"});
 
+    // Barra indeterminada: se ve mientras el SwingWorker carga el historial
+    private final JProgressBar barra = new JProgressBar();
+
     private final JLabel aviso = new JLabel("Sin registros para mostrar.");
 
     public PanelHistorial() {
@@ -45,8 +48,20 @@ public class PanelHistorial extends JPanel {
         // Al cambiar la opción del combo, se filtran las filas
         filtro.addActionListener(evento -> aplicarFiltro());
 
+        barra.setIndeterminate(true);
+        barra.setForeground(EstiloPixel.DORADO);
+
+        // Arriba: el combo y, debajo, la barra de progreso
+        JPanel superior = new JPanel(new BorderLayout(0, 4));
+        superior.setOpaque(false);
+        superior.add(filtro, BorderLayout.NORTH);
+        superior.add(barra, BorderLayout.SOUTH);
+
+        // Mientras carga no se muestra el aviso de "sin registros"
+        aviso.setVisible(false);
         aviso.setForeground(EstiloPixel.TEXTO);
-        add(filtro, BorderLayout.NORTH);
+
+        add(superior, BorderLayout.NORTH);
         add(new JScrollPane(tabla), BorderLayout.CENTER);
         add(aviso, BorderLayout.SOUTH);
     }
@@ -69,6 +84,7 @@ public class PanelHistorial extends JPanel {
             return;
         }
 
+        barra.setVisible(false); // ya terminó la carga
         modelo.setRegistros(registros);
         aviso.setVisible(registros.isEmpty());
     }
